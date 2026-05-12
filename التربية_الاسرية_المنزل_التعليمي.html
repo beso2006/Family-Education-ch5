@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏠 المنزل التعليمي - التربية الأسرية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap');
+
+  :root {
+    --peach: #FF8B6B;
+    --sun: #FFD93D;
+    --pink: #FFB3C6;
+    --green: #88D498;
+    --sky: #B8E0FF;
+    --lavender: #C5A8FF;
+    --cream: #FFF8F0;
+    --deep-peach: #E5614A;
+    --text-dark: #3D2B1F;
+    --text-mid: #6B4C3B;
+    --white: #FFFFFF;
+    --shadow: 0 8px 32px rgba(61,43,31,0.12);
+    --shadow-lg: 0 16px 48px rgba(61,43,31,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* === SKY BACKGROUND === */
+  .sky-bg {
+    background: linear-gradient(180deg, #87CEEB 0%, #B8E0FF 40%, #FFE4C4 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cloud {
+    position: fixed;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.7;
+    animation: floatCloud linear infinite;
+    pointer-events: none;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+  .cloud1 { width: 120px; height: 40px; top: 8%; animation-duration: 25s; animation-delay: 0s; }
+  .cloud1::before { width: 60px; height: 55px; top: -25px; right: 20px; }
+  .cloud1::after { width: 40px; height: 40px; top: -18px; right: 55px; }
+  .cloud2 { width: 90px; height: 30px; top: 15%; animation-duration: 35s; animation-delay: -10s; }
+  .cloud2::before { width: 45px; height: 40px; top: -18px; right: 15px; }
+  .cloud3 { width: 70px; height: 25px; top: 5%; animation-duration: 30s; animation-delay: -20s; }
+
+  @keyframes floatCloud {
+    from { transform: translateX(110vw); }
+    to { transform: translateX(-200px); }
+  }
+
+  /* === HEADER / HOUSE === */
+  .header-house {
+    text-align: center;
+    padding: 40px 20px 30px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .house-emoji-big {
+    font-size: 80px;
+    display: block;
+    animation: bounceIn 0.8s cubic-bezier(.36,.07,.19,.97);
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+  }
+
+  .main-title {
+    font-size: clamp(22px, 6vw, 42px);
+    font-weight: 900;
+    color: var(--text-dark);
+    text-shadow: 3px 3px 0 var(--peach);
+    margin: 10px 0 5px;
+    line-height: 1.3;
+  }
+
+  .sub-title {
+    font-size: clamp(14px, 3.5vw, 20px);
+    color: var(--text-mid);
+    font-weight: 600;
+    background: var(--sun);
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-top: 8px;
+  }
+
+  /* === NAVIGATION GRASS BAR === */
+  .grass-nav {
+    background: linear-gradient(180deg, #88D498 0%, #5CB85C 100%);
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .nav-btn {
+    background: white;
+    border: none;
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--sun);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(0,0,0,0.2);
+  }
+
+  /* === MAIN CONTAINER === */
+  .main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* === SECTION PANELS (Rooms) === */
+  .room-panel {
+    background: white;
+    border-radius: 24px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: none;
+    animation: slideIn 0.4s ease;
+  }
+  .room-panel.visible { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .room-header {
+    padding: 22px 24px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .room-icon { font-size: 40px; flex-shrink: 0; }
+  .room-title { font-size: clamp(17px, 4.5vw, 24px); font-weight: 800; color: white; }
+  .room-subtitle { font-size: 13px; color: rgba(255,255,255,0.85); margin-top: 3px; font-weight: 500; }
+
+  .room-living { background: linear-gradient(135deg, #FF8B6B, #E5614A); }
+  .room-kitchen { background: linear-gradient(135deg, #FFD93D, #F5A623); }
+  .room-garden { background: linear-gradient(135deg, #88D498, #3DA55C); }
+  .room-bedroom { background: linear-gradient(135deg, #C5A8FF, #9B6BFF); }
+  .room-playroom { background: linear-gradient(135deg, #FFB3C6, #E57399); }
+  .room-quiz { background: linear-gradient(135deg, #B8E0FF, #5AACFF); }
+
+  .room-content { padding: 24px; }
+
+  /* === MIND MAP === */
+  .mind-map {
+    background: linear-gradient(135deg, #FFF8F0, #FFE8D5);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 22px;
+    border: 2px dashed var(--peach);
+  }
+  .mind-map-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--deep-peach);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mind-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mind-tag {
+    background: white;
+    border: 2px solid;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    animation: popIn 0.4s ease backwards;
+  }
+  .tag-peach { border-color: var(--peach); color: var(--deep-peach); }
+  .tag-green { border-color: var(--green); color: #2D7A47; }
+  .tag-purple { border-color: var(--lavender); color: #6B44CC; }
+  .tag-yellow { border-color: var(--sun); color: #8B6B00; }
+
+  /* === INFO CARDS === */
+  .info-card {
+    background: #FAFAFA;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border-right: 5px solid var(--peach);
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .info-card:hover { transform: translateX(-4px); }
+  .info-card.green-card { border-right-color: var(--green); }
+  .info-card.purple-card { border-right-color: var(--lavender); }
+  .info-card.yellow-card { border-right-color: var(--sun); }
+  .info-card.pink-card { border-right-color: var(--pink); }
+
+  .card-heading {
+    font-size: clamp(15px, 4vw, 19px);
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-body { font-size: 14px; line-height: 1.9; color: var(--text-mid); font-weight: 500; }
+
+  /* === BELL TIP (interactive reveal) === */
+  .bell-tip {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    cursor: pointer;
+    border: 2px solid #FFB347;
+    position: relative;
+    overflow: hidden;
+  }
+  .bell-tip-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #B85C00;
+  }
+  .bell-icon { font-size: 24px; animation: ring 2s ease-in-out infinite; }
+  @keyframes ring {
+    0%, 90%, 100% { transform: rotate(0); }
+    95% { transform: rotate(15deg); }
+    97% { transform: rotate(-15deg); }
+  }
+  .bell-content {
+    display: none;
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-dark);
+    font-weight: 500;
+    padding-top: 10px;
+    border-top: 1px dashed #FFB347;
+  }
+  .bell-content.shown { display: block; animation: fadeDown 0.3s ease; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === STEPS LIST === */
+  .steps-list { list-style: none; padding: 0; }
+  .steps-list li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #E8D5C8;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .step-num {
+    background: var(--peach);
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-num.green { background: var(--green); }
+  .step-num.purple { background: var(--lavender); }
+  .step-num.yellow { background: var(--sun); color: var(--text-dark); }
+  .step-num.pink { background: var(--pink); color: var(--text-dark); }
+
+  /* === SECTION DIVIDER === */
+  .section-divider {
+    text-align: center;
+    margin: 22px 0;
+    position: relative;
+  }
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--peach), transparent);
+  }
+  .section-divider span {
+    background: white;
+    padding: 0 14px;
+    font-size: 20px;
+    position: relative;
+  }
+
+  /* === QUIZ SECTION === */
+  .quiz-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .quiz-tab-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 14px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    background: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .quiz-tab-btn.active-tab {
+    background: #5AACFF;
+    border-color: #5AACFF;
+    color: white;
+    transform: scale(1.03);
+  }
+
+  .quiz-section { display: none; }
+  .quiz-section.active { display: block; animation: slideIn 0.3s ease; }
+
+  /* Question Card */
+  .q-card {
+    background: linear-gradient(135deg, #F8F9FF, #EEF4FF);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 2px solid #DCE8FF;
+    position: relative;
+  }
+  .q-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: #5AACFF;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .q-text { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 14px; line-height: 1.6; }
+
+  /* True/False */
+  .tf-btns { display: flex; gap: 10px; }
+  .tf-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .tf-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .tf-btn.correct { background: #88D498; border-color: #3DA55C; color: white; }
+  .tf-btn.wrong { background: #FF8B8B; border-color: #E55; color: white; }
+  .tf-btn.neutral-green { border-color: var(--green); color: #2D7A47; }
+  .tf-btn.neutral-red { border-color: #FF8B8B; color: #C00; }
+
+  /* MCQ */
+  .mcq-options { display: flex; flex-direction: column; gap: 8px; }
+  .mcq-opt {
+    padding: 12px 16px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mcq-opt:hover { border-color: #5AACFF; background: #F0F8FF; transform: translateX(-4px); }
+  .mcq-opt.correct-opt { background: #DEFFED; border-color: #3DA55C; color: #1D6B38; }
+  .mcq-opt.wrong-opt { background: #FFE8E8; border-color: #E55; color: #C00; }
+  .opt-letter {
+    background: #EEF4FF;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+    color: #5AACFF;
+  }
+
+  /* Gift Box Reveal */
+  .gift-reveal {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FFF9C4, #FFECB3);
+    border: 2px solid var(--sun);
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B4C00;
+    line-height: 1.7;
+    animation: giftOpen 0.5s cubic-bezier(.36,.07,.19,.97);
+    position: relative;
+    overflow: hidden;
+  }
+  .gift-reveal.open { display: block; }
+  @keyframes giftOpen {
+    0% { transform: scale(0.8) rotate(-3deg); opacity: 0; }
+    50% { transform: scale(1.05) rotate(1deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .stars-burst {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-size: 20px;
+    animation: spinStar 1s linear;
+  }
+  @keyframes spinStar {
+    from { transform: scale(0) rotate(0deg); opacity: 1; }
+    to { transform: scale(1) rotate(360deg); opacity: 1; }
+  }
+
+  /* FLIP CARDS for essay */
+  .flip-card {
+    perspective: 1000px;
+    height: 180px;
+    margin-bottom: 18px;
+    cursor: pointer;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .flip-front {
+    background: linear-gradient(135deg, #C5A8FF, #9B6BFF);
+    color: white;
+  }
+  .flip-back {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    transform: rotateY(180deg);
+    color: var(--text-dark);
+  }
+  .flip-front-text { font-size: 16px; font-weight: 800; line-height: 1.5; }
+  .flip-hint { font-size: 12px; opacity: 0.8; margin-top: 8px; }
+  .flip-back-text { font-size: 13px; font-weight: 600; line-height: 1.7; color: var(--text-mid); }
+  .flip-back-title { font-size: 15px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+
+  /* Score tracker */
+  .score-bar {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+    flex-wrap: wrap;
+  }
+  .score-label { font-size: 14px; font-weight: 700; color: var(--text-mid); flex: 1; min-width: 120px; }
+  .score-nums {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .score-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .score-correct { background: #DEFFED; color: #1D6B38; }
+  .score-wrong { background: #FFE8E8; color: #C00; }
+  .score-reset {
+    padding: 8px 16px;
+    background: var(--peach);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .score-reset:hover { background: var(--deep-peach); transform: scale(1.05); }
+
+  /* Animations */
+  @keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.08); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes popIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* Confetti burst on correct */
+  .confetti-holder {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 40px;
+    display: none;
+  }
+  .confetti-holder.show { display: flex; animation: confettiBurst 0.8s ease forwards; }
+  @keyframes confettiBurst {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.5); }
+    100% { opacity: 0; transform: translate(-50%, -70%) scale(1.2); }
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.8;
+  }
+  .hb-pink { background: #FFF0F5; border-right: 4px solid var(--pink); color: #7A1E40; }
+  .hb-green { background: #F0FFF5; border-right: 4px solid var(--green); color: #1A5C30; }
+  .hb-yellow { background: #FFFDE0; border-right: 4px solid var(--sun); color: #5C4A00; }
+  .hb-purple { background: #F5F0FF; border-right: 4px solid var(--lavender); color: #4A1E8C; }
+  .hb-peach { background: #FFF5F0; border-right: 4px solid var(--peach); color: #7A2E1A; }
+
+  /* Stat badge */
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #FFD93D, #FF8B6B);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    margin: 4px 4px 4px 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-mid);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Mobile tweaks */
+  @media (max-width: 480px) {
+    .grass-nav { padding: 10px; gap: 6px; }
+    .nav-btn { padding: 6px 12px; font-size: 12px; }
+    .room-content { padding: 16px; }
+    .flip-card { height: 200px; }
+    .tf-btn { font-size: 14px; }
+  }
+
+  /* Expand/collapse arrow */
+  .expand-icon {
+    margin-right: auto;
+    font-size: 20px;
+    transition: transform 0.3s;
+    color: rgba(255,255,255,0.8);
+  }
+  .room-panel.collapsed .expand-icon { transform: rotate(-90deg); }
+  .collapsible-body { transition: max-height 0.4s ease, opacity 0.3s; max-height: 5000px; opacity: 1; overflow: hidden; }
+  .room-panel.collapsed .collapsible-body { max-height: 0; opacity: 0; }
+
+  .progress-bar-wrap { background: #E8E0D8; border-radius: 8px; height: 10px; margin-top: 12px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--green), var(--sun)); transition: width 0.5s; }
+</style>
+</head>
+<body>
+<div class="sky-bg">
+  <div class="cloud cloud1" style="left:-150px"></div>
+  <div class="cloud cloud2" style="left:-90px"></div>
+  <div class="cloud cloud3" style="left:-70px"></div>
+
+  <!-- HEADER -->
+  <div class="header-house">
+    <span class="house-emoji-big">🏠</span>
+    <h1 class="main-title">المنزل التعليمي<br>للتربية الأسرية</h1>
+    <div class="sub-title">📚 الفصل الخامس – ذوو الاحتياجات الخاصة</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="grass-nav">
+    <button class="nav-btn active" onclick="showAll()">🏘️ الكل</button>
+    <button class="nav-btn" onclick="showRoom('room-adhd')">🛋️ ADHD</button>
+    <button class="nav-btn" onclick="showRoom('room-intel')">💜 الإعاقة العقلية</button>
+    <button class="nav-btn" onclick="showRoom('room-family')">👨‍👩‍👧 دعم الأسرة</button>
+    <button class="nav-btn" onclick="showRoom('room-quiz')">🎯 الأسئلة</button>
+  </nav>
+
+  <div class="main-container">
+
+    <!-- ============================================================ -->
+    <!-- ROOM 1: ADHD - غرفة المعيشة -->
+    <!-- ============================================================ -->
+    <div class="room-panel visible" id="room-adhd">
+      <div class="room-header room-living" onclick="toggleRoom('room-adhd')">
+        <div class="room-icon">🛋️</div>
+        <div>
+          <div class="room-title">غرفة المعيشة – اضطراب ADHD</div>
+          <div class="room-subtitle">فرط الحركة ونقص الانتباه • مشكلاته وحلوله</div>
+        </div>
+        <div class="expand-icon">▼</div>
+      </div>
+      <div class="collapsible-body">
+      <div class="room-content">
+
+        <!-- Mind map -->
+        <div class="mind-map">
+          <div class="mind-map-title">🗺️ خريطة ذهنية سريعة – أهم محاور ADHD</div>
+          <div class="mind-tags">
+            <span class="mind-tag tag-peach">⚡ الفوضى وعدم الانضباط</span>
+            <span class="mind-tag tag-green">👫 صعوبة الصداقات</span>
+            <span class="mind-tag tag-purple">🎮 إدمان ألعاب الفيديو</span>
+            <span class="mind-tag tag-yellow">💔 تدني احترام الذات</span>
+            <span class="mind-tag tag-peach">🏊 الرياضة المناسبة</span>
+            <span class="mind-tag tag-green">😴 اضطراب النوم</span>
+          </div>
+        </div>
+
+        <!-- Intro -->
+        <div class="info-card">
+          <div class="card-heading">🌟 ما هو ADHD؟ نظرة سريعة</div>
+          <div class="card-body">
+            الأطفال المصابون باضطراب <strong>فرط الحركة ونقص الانتباه (ADHD)</strong> يتسمون بـ:
+            العفوية والنسيان وصعوبة تكوين الصداقات والتقلبات العاطفية.<br><br>
+            هذه السمات تسبب مشاكل سلوكية كثيرة تُمثّل تحديًا حقيقيًا للأسرة.
+            يجب على الوالدين أن يدعموا أطفالهم ويدافعوا عن احتياجاتهم،
+            ويتأكدوا أن الطفل يشعر بأنه <strong>محبوب وآمن</strong>،
+            مما يمنحه القوة والثقة بالنفس.
+          </div>
+        </div>
+
+        <div class="section-divider"><span>⚡</span></div>
+
+        <!-- مشكلة 1: الفوضى -->
+        <div class="info-card">
+          <div class="card-heading">⚡ مشكلة الفوضى وعدم الانضباط</div>
+          <div class="card-body">هذه من أكثر المشكلات شيوعًا مع طفل ADHD. إليك الحلول التفصيلية:</div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num">1</span><span>تحديد المطلوب من الطفل <strong>بشكل واضح دائمًا</strong> – لا تفترض أنه يفهم ضمنيًا.</span></li>
+          <li><span class="step-num">2</span><span><strong>تجنب معاقبة الطفل</strong> على السلوكيات الخارجة عن إرادته، فهي جزء من الاضطراب.</span></li>
+          <li><span class="step-num">3</span><span>ناقش الطفل في معالجة النسيان من خلال <strong>الكتابة أو الرسومات</strong>، وحدد أماكن ثابتة لكل شيء.</span></li>
+          <li><span class="step-num">4</span><span>نمّ <strong>الشعور بالكفاءة الذاتية</strong>: امنحه فرصة التمكين – لا تفعل الأسرة كل شيء بدلًا عنه.</span></li>
+          <li><span class="step-num">5</span><span><strong>تواصل مع المدرسة</strong> واعرف الخطة الفردية للطفل والجهود المبذولة لتهيئة بيئة داعمة.</span></li>
+          <li><span class="step-num">6</span><span>لا تسمح لأي شخص <strong>بالتنمر على طفلك</strong> – دافع عنه بحزم.</span></li>
+          <li><span class="step-num">7</span><span>أنشئ <strong>بيئة منزلية هادئة وخالية من الفوضى</strong>، وضع تذكيرات على الثلاجة بالواجبات والمهام.</span></li>
+          <li><span class="step-num">8</span><span>إذا أخطأ أحد الوالدين، <strong>اعتذر أمام الطفل</strong> لتكون قدوة حسنة له.</span></li>
+        </ul>
+
+        <div class="bell-tip" onclick="toggleBell(this)">
+          <div class="bell-tip-trigger">
+            <span class="bell-icon">🔔</span>
+            <span>اضغط لمعرفة الفرق المهم بين الانضباط والعقاب!</span>
+          </div>
+          <div class="bell-content">
+            <strong>🎯 الطفل يحتاج إلى الانضباط وليس العقاب:</strong><br><br>
+            ▪ حدد وقتًا لأداء الواجبات، وإن لم يفعل فعليه تحمل العواقب – لا يبرر الوالدان الأمر لمعلمته.<br>
+            ▪ يُظهر طفل ADHD أحيانًا سلوكًا لجذب الانتباه – كافئ السلوك اللائق وتجاهل الباقي.<br>
+            ▪ تحدّث معه بدلًا من معاقبته – سؤال "لماذا؟" من أهم الأسئلة.<br>
+            ▪ استخدم <strong>أسلوب المكافآت</strong> مثل المخططات الملصقة (Behavior Chart) 📊
+          </div>
+        </div>
+
+        <div class="section-divider"><span>👫</span></div>
+
+        <!-- مشكلة 2: الصداقات -->
+        <div class="info-card green-card">
+          <div class="card-heading">👫 مشكلة تكوين الصداقات</div>
+          <div class="card-body">
+            تُشير الأبحاث أن <span class="stat-badge">📊 أكثر من 50%</span> من أطفال ADHD لا يحبهم أقرانهم!
+            هم أكثر عرضةً لغياب الصداقات المتبادلة، وقد يكون السبب:
+          </div>
+          <div class="highlight-box hb-green">
+            السلوك العدواني أو الانفعالات العاطفية أو عدم القدرة على الاستمرار في التركيز أثناء اللعب أو المحادثة.
+            يعانون من <strong>نقص المهارات الاجتماعية</strong>.
+          </div>
+          <div class="card-body"><strong>كيف ينمّي الوالدان المهارات الاجتماعية؟</strong></div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num green">1</span><span>صحّح السلوكيات المناسبة بلطف وصراحة – استخدم <strong>لعب الأدوار</strong> في مواقف محتملة (كيف تتصرف عند الخسارة؟).</span></li>
+          <li><span class="step-num green">2</span><span>امدح الطفل عند النجاح – <strong>لا تنتقده أو تعلّق سلبًا</strong> أثناء التوجيه ("أنت أحمق" ❌).</span></li>
+          <li><span class="step-num green">3</span><span>ركّز على <strong>الصداقات الفردية</strong> لا المجموعات الكبيرة. خطط لألعاب قصيرة لضمان استمرارية التركيز.</span></li>
+          <li><span class="step-num green">4</span><span>تحدث مع الطفل <strong>قبل الخوض في المواقف الصعبة</strong> – اسأله: "ماذا ستفعل إذا حدث كذا؟"</span></li>
+          <li><span class="step-num green">5</span><span>التوجيه الهادئ والدعم أثناء التفاعل مع الأطفال الآخرين. العلاقة الدافئة والداعمة مع الوالدين تعوّض صعوبات العلاقات.</span></li>
+        </ul>
+
+        <div class="section-divider"><span>🎮</span></div>
+
+        <!-- مشكلة 3: إدمان الفيديو -->
+        <div class="info-card purple-card">
+          <div class="card-heading">🎮 مشكلة إدمان ألعاب الفيديو</div>
+          <div class="card-body">
+            الإدمان المفرط قد يُصبح مشكلة حقيقية حين يعيش الطفل في هذا العالم الوهمي وينفصل عن الواقع.
+            الأعراض التحذيرية:
+          </div>
+          <div class="highlight-box hb-purple">
+            🚨 اللعب لساعات طويلة يوميًا + غضب شديد عند الطلب بالتوقف + تفضيل الألعاب على أي نشاط آخر + غياب أي اهتمامات بديلة.
+          </div>
+        </div>
+
+        <div class="bell-tip" onclick="toggleBell(this)">
+          <div class="bell-tip-trigger">
+            <span class="bell-icon">🔔</span>
+            <span>الحل ليس الحظر! اضغط لتعرف ثقافة "التوازن"</span>
+          </div>
+          <div class="bell-content">
+            <strong>❌ لا يجدي وضع قواعد قاسية أو استبعاد الألعاب تمامًا</strong> – هذا يزيد غضب الطفل وصراعه مع والديه.<br><br>
+            <strong>✅ الحل: إكساب الطفل ثقافة "التوازن"</strong><br>
+            التوازن يتحقق بـ "النظام الغذائي الصحي للألعاب" ويتضمن:<br>
+            🎭 اللعب الاجتماعي + 🏃 الحركي + 🎨 الإبداعي + 💻 الرقمي<br><br>
+            الخطوات:<br>
+            ▪ حدد للطفل وقتًا محددًا للألعاب مع التأكد من محتواها<br>
+            ▪ عزّز اهتمامات الطفل الأخرى: الرياضة واللعب في الخارج<br>
+            ▪ اجعل الطفل يفهم أن التقليل من الألعاب الإلكترونية أكثر فائدة له<br>
+            ▪ راقب كم ساعة تجلس أنت أمام الشاشة – أنت القدوة! 📺
+          </div>
+        </div>
+
+        <div class="section-divider"><span>💔</span></div>
+
+        <!-- مشكلة 4: تدني احترام الذات -->
+        <div class="info-card yellow-card">
+          <div class="card-heading">💛 مشكلة تدني احترام الذات</div>
+          <div class="card-body">
+            نتيجة صعوبات الصداقة والأكاديميات والتوبيخ المتكرر، يشعر طفل ADHD بتدنّي تقدير الذات.
+            الوالدان يشعران بالأسى حين يسمعان عبارات مثل "أنا مش قادر" أو "ما حدش بيحبني".
+            <br><br>
+            <strong>كيف ننمّي احترام الذات؟</strong>
+          </div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num yellow">1</span><span>امدح الطفل <strong>مدحًا صادقًا وحقيقيًا</strong> عند النجاح – لا مدح مبالغًا فيه ولا قسوة.</span></li>
+          <li><span class="step-num yellow">2</span><span>شجّعه على اكتشاف قدراته واهتماماته – <strong>الطفل المحب للرسم</strong> قد يصبح فنانًا، والمحب للطهي يتعلم وصفات أكثر تعقيدًا.</span></li>
+          <li><span class="step-num yellow">3</span><span>ساعده على تحقيق الاستقلالية من خلال <strong>المهارات الأساسية المناسبة لعمره</strong>.</span></li>
+          <li><span class="step-num yellow">4</span><span>ساعده على بناء علاقات قوية مع <strong>أفراد الأسرة وأقرانه</strong>.</span></li>
+        </ul>
+
+        <div class="section-divider"><span>🏊</span></div>
+
+        <!-- مشكلة 5: الرياضة -->
+        <div class="info-card pink-card">
+          <div class="card-heading">🏊 الرياضة الأفضل لطفل ADHD</div>
+          <div class="card-body">
+            الرياضة مهمة جدًا لأطفال ADHD لأن تأثيراتها الإيجابية على الدماغ تُقارن بتأثيرات دواء <strong>الريتالين</strong>!
+          </div>
+          <div class="highlight-box hb-pink">
+            🏆 الأفضل للطفل: <strong>الرياضات الفردية</strong> مثل السباحة أو التنس أو <strong>فنون الدفاع عن النفس</strong>.
+            هذه الرياضة تعمل على شحذ التركيز الذهني، إذ يُعلّم المدرب دائمًا: "ركّز عينك" "ركّز جسمك" "ركّز عقلك"
+            – وهذا التدريب الطبيعي ينتقل أثره إلى جميع أمور الحياة.
+          </div>
+          <div class="card-body">
+            ⚠️ في الرياضات الجماعية قد يشعر الطفل بتحديات اجتماعية تدفعه لتجنب الرياضة رغم أهميتها.
+          </div>
+        </div>
+
+        <div class="section-divider"><span>😴</span></div>
+
+        <!-- مشكلة 6: النوم -->
+        <div class="info-card">
+          <div class="card-heading">😴 مشكلة اضطراب النوم</div>
+          <div class="card-body">
+            تشير الأبحاث أن <span class="stat-badge">📊 70% من أطفال ADHD</span> يعانون من اضطرابات النوم السريرية تتمثل في:
+          </div>
+          <div class="highlight-box hb-peach">
+            😓 صعوبة النوم &nbsp;|&nbsp; 🔄 الاستيقاظ المتكرر &nbsp;|&nbsp; 🌅 الاستيقاظ المبكر جدًا &nbsp;|&nbsp; 😤 مقاومة الذهاب للفراش
+          </div>
+          <div class="card-body"><strong>الحلول العملية:</strong></div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num">1</span><span>ضع وطبّق <strong>روتينًا ثابتًا لوقت النوم</strong> كل يوم.</span></li>
+          <li><span class="step-num">2</span><span>وفّر <strong>بيئة نوم مريحة وهادئة</strong>.</span></li>
+          <li><span class="step-num">3</span><span>مارس <strong>الرياضة بانتظام</strong>.</span></li>
+          <li><span class="step-num">4</span><span>اتبع <strong>نظامًا غذائيًا صحيًا</strong>.</span></li>
+          <li><span class="step-num">5</span><span>إذا كان الطفل يتناول جرعات دوائية قد تسبب الأرق، <strong>ارجع للطبيب لضبط الجرعة المناسبة</strong>.</span></li>
+        </ul>
+
+      </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROOM 2: الإعاقة العقلية -->
+    <!-- ============================================================ -->
+    <div class="room-panel visible" id="room-intel">
+      <div class="room-header room-kitchen" onclick="toggleRoom('room-intel')">
+        <div class="room-icon">💜</div>
+        <div>
+          <div class="room-title" style="color:#5C3A00">المطبخ الدافئ – الإعاقة العقلية</div>
+          <div class="room-subtitle" style="color:rgba(92,58,0,0.75)">التحديات وكيفية التعامل معها بحب</div>
+        </div>
+        <div class="expand-icon" style="color:rgba(92,58,0,0.7)">▼</div>
+      </div>
+      <div class="collapsible-body">
+      <div class="room-content">
+
+        <div class="mind-map" style="background:linear-gradient(135deg,#FFFDE0,#FFF9C4); border-color:var(--sun)">
+          <div class="mind-map-title" style="color:#8B6B00">🗺️ محاور الإعاقة العقلية وتحديات الأسرة</div>
+          <div class="mind-tags">
+            <span class="mind-tag tag-yellow">💔 الإرهاق النفسي للوالدين</span>
+            <span class="mind-tag tag-green">💪 الإرهاق الجسدي</span>
+            <span class="mind-tag tag-purple">🏫 التعليم المناسب</span>
+            <span class="mind-tag tag-peach">🗣️ التواصل مع الطفل</span>
+          </div>
+        </div>
+
+        <!-- Intro -->
+        <div class="info-card yellow-card">
+          <div class="card-heading">💜 مقدمة – تربية الطفل المعاق عقليًا</div>
+          <div class="card-body">
+            تتطلب تربية طفل معاق عقليًا <strong>قوة ومرونة عاطفية عالية</strong>.
+            له احتياجات خاصة بالإضافة إلى احتياجات كل طفل عادي.
+            قد يجد الوالدان أنفسهم غارقين في المسؤوليات الطبية والرعاية والتعليم.<br><br>
+            سواء كانت الاحتياجات بسيطة أو معقدة، فإن <strong>الدعم من العائلة والأصدقاء والمجتمع</strong>
+            أمر بالغ الأهمية للحفاظ على التوازن في المنزل.
+          </div>
+        </div>
+
+        <div class="section-divider"><span>💔</span></div>
+
+        <!-- الإرهاق النفسي -->
+        <div class="info-card pink-card">
+          <div class="card-heading">💔 مشكلة الإرهاق النفسي للوالدين</div>
+          <div class="card-body">
+            عادةً يعاني آباء الأطفال المعاقين عقليًا من <strong>الإحساس بالذنب</strong>،
+            وهذا الإحساس قد ينتقل للطفل ويتأثر به.
+          </div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num pink">1</span><span><strong>تجنب إحساس الذنب</strong> – لكل شخص أيام سيئة، ولكن يجب التفكير الإيجابي نحو التعامل مع ما يؤلمنا.</span></li>
+          <li><span class="step-num pink">2</span><span>توجّه للراحة: <strong>ممارسة الرياضة، التحدث مع صديق، زيارة متخصص نفسي</strong>.</span></li>
+          <li><span class="step-num pink">3</span><span>امتلك <strong>عقلية متفتحة</strong>: بدلًا من التركيز على الإعاقة، ابحث عن قدرات الطفل التي تستحق الاهتمام والرعاية.</span></li>
+          <li><span class="step-num pink">4</span><span>امتلك <strong>الدعم والتقبل</strong>، واطلب المشورة من المتخصصين لمنح طفلك الدعم الجسدي والعاطفي والمعرفي.</span></li>
+        </ul>
+
+        <div class="bell-tip" onclick="toggleBell(this)">
+          <div class="bell-tip-trigger">
+            <span class="bell-icon">🔔</span>
+            <span>كيف أتواصل مع طفلي الذي لا يتكلم؟</span>
+          </div>
+          <div class="bell-content">
+            التواصل قد يكون مشكلة! لكن...<br><br>
+            <strong>بعض الأطفال لا يتكلمون لكنهم يستطيعون التواصل.</strong><br>
+            مثال: الطفل حديث الولادة الذي لم يتمكن من الكلام بعد – يتواصل عبر <strong>ابتسامته، ضحكته، بكائه، إيماءاته</strong>.
+            والداه يتعلمان منه ما يريده وما يحبه وما يكرهه.<br><br>
+            هذا بالضبط ما يجب على الوالدين اتباعه مع طفلهما المعاق الذي لا يستطيع الكلام 💕
+          </div>
+        </div>
+
+        <div class="section-divider"><span>💪</span></div>
+
+        <!-- الإرهاق الجسدي -->
+        <div class="info-card green-card">
+          <div class="card-heading">💪 الإرهاق الجسدي والإجهاد</div>
+          <div class="card-body">
+            يحتاج الطفل المعاق عقليًا المزيد من الرعاية: إطعامه، تنظيفه، تلبيسه، مراقبته لمنع الإيذاء غير المقصود.
+            هذا الأمر مُرهق جسديًا، خاصةً مع التقدم في السن.
+            <br><br>
+            <strong>الحلول للتخفيف من هذا الإرهاق:</strong>
+          </div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num green">1</span><span>العمل على <strong>إكساب الطفل مهارات رعاية الذات</strong> وإلحاقه بالبرامج المتخصصة لتحقيق هذا الهدف.</span></li>
+          <li><span class="step-num green">2</span><span>التوعية الدائمة للطفل <strong>بعوامل الأمن والسلامة</strong> التي يجب مراعاتها في البيئة المحيطة به.</span></li>
+          <li><span class="step-num green">3</span><span><strong>توزيع المسؤوليات والمهام</strong> على أفراد الأسرة لتقليل العبء عن طرف واحد.</span></li>
+          <li><span class="step-num green">4</span><span>التغذية الصحية وتشجيع الطفل على <strong>ممارسة الرياضة للحد من السمنة</strong>، مما ييسّر التنقل.</span></li>
+        </ul>
+
+        <div class="section-divider"><span>🏫</span></div>
+
+        <!-- التعليم المناسب -->
+        <div class="info-card purple-card">
+          <div class="card-heading">🏫 التعليم المناسب للطفل المعاق عقليًا</div>
+          <div class="card-body">
+            قد يرغب الوالدان في إلحاق طفلهما بمدارس الطفل العادي في ظل فلسفة الدمج،
+            وهذا ليس بالأمر اليسير ويحتاج تخطيطًا.
+          </div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num purple">1</span><span>الوعي بطبيعة <strong>الخدمات التي توفرها الدولة</strong> لرعاية وتعليم الأطفال ذوي الإعاقة العقلية.</span></li>
+          <li><span class="step-num purple">2</span><span>البحث عن <strong>المدارس المناسبة لحالة الطفل</strong> بدقة.</span></li>
+          <li><span class="step-num purple">3</span><span>التواصل الدائم مع المدرسة لمتابعة الطفل <strong>وتحقيق أهداف البرامج الخاصة</strong>.</span></li>
+          <li><span class="step-num purple">4</span><span>في حالة الدمج، التأكد من أن الطفل <strong>لا يتعرض لأي شكل من التنمر</strong>.</span></li>
+        </ul>
+
+      </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROOM 3: دعم الأسرة -->
+    <!-- ============================================================ -->
+    <div class="room-panel visible" id="room-family">
+      <div class="room-header room-garden" onclick="toggleRoom('room-family')">
+        <div class="room-icon">🌻</div>
+        <div>
+          <div class="room-title">الحديقة المثمرة – دعم الأسرة</div>
+          <div class="room-subtitle">كيف تنجح الأسرة في تربية ذوي الاحتياجات الخاصة</div>
+        </div>
+        <div class="expand-icon">▼</div>
+      </div>
+      <div class="collapsible-body">
+      <div class="room-content">
+
+        <div class="mind-map" style="background:linear-gradient(135deg,#F0FFF5,#DEFFED); border-color:var(--green)">
+          <div class="mind-map-title" style="color:#1A5C30">🗺️ أركان دعم الأسرة الناجحة</div>
+          <div class="mind-tags">
+            <span class="mind-tag tag-green">💝 الدفء والود</span>
+            <span class="mind-tag tag-peach">⚖️ الحزم والحدود</span>
+            <span class="mind-tag tag-yellow">🌱 رعاية الذات</span>
+            <span class="mind-tag tag-purple">🤝 التشارك بين الوالدين</span>
+            <span class="mind-tag tag-green">🌟 القناعة بالقدرات</span>
+          </div>
+        </div>
+
+        <div class="info-card green-card">
+          <div class="card-heading">🌻 ما المقصود بـ "الأسرة ذات الاحتياجات الخاصة"؟</div>
+          <div class="card-body">
+            تربية طفل ذي احتياجات خاصة – سواء إعاقة جسدية أو تأخر في التعلم أو إعاقة عاطفية أو اضطراب نمو –
+            تتطلب مهارات خاصة ووقتًا وطاقة إضافية تؤثر على الوظيفة والزواج والعلاقات بالأطفال الآخرين.<br><br>
+            <strong>لذلك: الأسرة التي لديها طفل ذو احتياجات خاصة هي نفسها أسرة ذات احتياجات خاصة.</strong>
+            يجب دائمًا دعم الوالدين وتشجيعهم على الحفاظ على صحتهم الجسدية والعقلية والنفسية.
+          </div>
+        </div>
+
+        <div class="section-divider"><span>💝</span></div>
+
+        <!-- ركن 1: الدفء -->
+        <div class="info-card">
+          <div class="card-heading">💝 الركن الأول: الدفء والود مع الأطفال</div>
+          <div class="card-body">الدفء والود يعنيان:</div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num">1</span><span>الاهتمام باحتياجات الأطفال <strong>العاطفية والجسدية</strong>: إطعامهم، الحفاظ عليهم آمنين ودافئين وملابسهم جيدة، والتأكد من حصولهم على قسط كافٍ من النوم.</span></li>
+          <li><span class="step-num">2</span><span>أن تكون <strong>حساسًا لمشاعر الأطفال</strong>: شاركهم فرحتهم مع صديق جديد، هدّئهم عند السقوط، استمع بتعاطف عند غضبهم من معلمهم.</span></li>
+          <li><span class="step-num">3</span><span><strong>الإعجاب بتصرفاتهم وتدليلهم</strong> – وليس فقط محبتك لهم، بل إظهار هذه المحبة فعليًا.</span></li>
+        </ul>
+
+        <div class="section-divider"><span>⚖️</span></div>
+
+        <!-- ركن 2: الحزم -->
+        <div class="info-card yellow-card">
+          <div class="card-heading">⚖️ الركن الثاني: الحزم والحدود الطبيعية</div>
+          <div class="card-body">
+            الآباء الجيدون يتوقعون من أطفالهم ما يتناسب مع <strong>قدراتهم وأعمارهم</strong>.
+            يتوقعون:
+          </div>
+          <div class="highlight-box hb-yellow">
+            🏫 السلوك الجيد في المدرسة<br>
+            👴 الاحترام تجاه الكبار<br>
+            📚 العمل الجاد في المهام المطلوبة<br>
+            🎭 الجهد في ممارسة الرياضة أو الهوايات<br>
+            👥 علاقات الأصدقاء القائمة على المشاركة واللطف<br>
+            📏 اتباع القواعد ومساعدة الآخرين
+          </div>
+        </div>
+
+        <div class="section-divider"><span>🌱</span></div>
+
+        <!-- ركن 3: رعاية الذات -->
+        <div class="info-card purple-card">
+          <div class="card-heading">🌱 الركن الثالث: رعاية الذات للوالدين</div>
+          <div class="card-body">
+            إهمال الوالدين لاحتياجاتهم الخاصة في مقابل المزيد من الرعاية للطفل يؤدي إلى:
+          </div>
+          <div class="highlight-box hb-purple">
+            😩 الإرهاق الدائم &nbsp;|&nbsp; 😞 الشعور بالعجز واليأس &nbsp;|&nbsp; 😢 الاكتئاب &nbsp;|&nbsp; 💔 أمراض كالقلب والسكر
+          </div>
+          <div class="card-body">
+            <strong>لذلك يجب أن يوجّه الوالدان جزءًا من طاقتهما لأنفسهم:</strong>
+          </div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num purple">1</span><span>ممارسة <strong>الرياضة</strong> بانتظام.</span></li>
+          <li><span class="step-num purple">2</span><span><strong>التحدث مع مرشد نفسي</strong> أو صديق مقرب.</span></li>
+          <li><span class="step-num purple">3</span><span>فعل أشياء يحبانها من وقت لآخر – <strong>هذا سيساعدهم على تقديم دعم أفضل لطفلهم.</strong></span></li>
+        </ul>
+
+        <div class="section-divider"><span>🤝</span></div>
+
+        <!-- ركن 4: التشارك -->
+        <div class="info-card">
+          <div class="card-heading">🤝 الركن الرابع: التشارك بين الوالدين</div>
+          <div class="card-body">
+            يجب أن يتقاسم الوالدان المسؤوليات والواجبات، خاصةً مع وجود طفل ذي احتياجات خاصة.
+          </div>
+        </div>
+
+        <ul class="steps-list">
+          <li><span class="step-num">1</span><span>الاتفاق المتوازن بينهما على <strong>الأدوار الخاصة بكل طرف</strong>: الأعمال المنزلية، توفير المتطلبات المادية، خطة العلاج، مواعيد الجلسات.</span></li>
+          <li><span class="step-num">2</span><span>المناقشات البنّاءة <strong>دون شعور أحد الطرفين بالتقصير أو اللوم الدائم</strong>.</span></li>
+          <li><span class="step-num">3</span><span>الحفاظ على <strong>العلاقة الرومانسية والرباط الزوجي</strong> الذي يمثل الحصن للحفاظ على الأسرة.</span></li>
+        </ul>
+
+        <div class="section-divider"><span>🌟</span></div>
+
+        <!-- ركن 5: القناعة -->
+        <div class="info-card green-card">
+          <div class="card-heading">🌟 الركن الخامس: القناعة بقدرات الطفل</div>
+          <div class="card-body">
+            الوالدان دائمًا يملؤهم الأمل والرغبة في تطوير قدرات أطفالهم، ولكن...
+          </div>
+          <div class="highlight-box hb-green">
+            على الوالدين إدراك قدرات أطفالهم الحقيقية والتعامل في إطار ذلك، وتقديم ما يتناسب معه من:
+            ✅ تعليم مناسب &nbsp;|&nbsp; ✅ اكتساب المهارات الاجتماعية &nbsp;|&nbsp; ✅ تحقيق الاستقلال
+            <br><br>
+            كل طفل معاق لديه <strong>نقاط قوة</strong> من الأهمية التركيز عليها وما يمكن للطفل القيام به.
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROOM 4: QUIZ -->
+    <!-- ============================================================ -->
+    <div class="room-panel visible" id="room-quiz">
+      <div class="room-header room-quiz" onclick="toggleRoom('room-quiz')">
+        <div class="room-icon">🎯</div>
+        <div>
+          <div class="room-title" style="color:#1A3C5C">غرفة الألعاب – بنك الأسئلة 🎉</div>
+          <div class="room-subtitle" style="color:rgba(26,60,92,0.7)">60 سؤالاً تفاعليًا • صح/خطأ • اختياري • مقالي</div>
+        </div>
+        <div class="expand-icon" style="color:rgba(26,60,92,0.6)">▼</div>
+      </div>
+      <div class="collapsible-body">
+      <div class="room-content">
+
+        <!-- Score bar -->
+        <div class="score-bar">
+          <div class="score-label">🏆 نتيجتك الآن</div>
+          <div class="score-nums">
+            <div class="score-chip score-correct">✅ <span id="correct-count">0</span></div>
+            <div class="score-chip score-wrong">❌ <span id="wrong-count">0</span></div>
+          </div>
+          <button class="score-reset" onclick="resetScore()">🔄 إعادة</button>
+        </div>
+
+        <!-- Quiz tabs -->
+        <div class="quiz-tabs">
+          <button class="quiz-tab-btn active-tab" onclick="switchTab('tf')">✅ صح / خطأ<br><small>(25 سؤال)</small></button>
+          <button class="quiz-tab-btn" onclick="switchTab('mcq')">🎯 اختياري<br><small>(25 سؤال)</small></button>
+          <button class="quiz-tab-btn" onclick="switchTab('essay')">📝 مقالي<br><small>(10 أسئلة)</small></button>
+        </div>
+
+        <!-- ===== TRUE / FALSE ===== -->
+        <div class="quiz-section active" id="tab-tf">
+
+          <!-- Q1 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 1 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">يتسم الأطفال المصابون بـ ADHD بالعفوية والنسيان وصعوبة تكوين الصداقات.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – هذه سمات محورية في اضطراب ADHD.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 2 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">يجب معاقبة طفل ADHD على السلوكيات الخارجة عن إرادته لتحسين سلوكه.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'wrong','')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'correct','خطأ ✅ – يجب تجنب معاقبته على السلوكيات الخارجة عن إرادته.')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 3 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">تشير الأبحاث إلى أن أكثر من نصف أطفال ADHD لا يحبهم أقرانهم.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – تحديدًا أكثر من 50% من أطفال ADHD لا يحبهم أقرانهم.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 4 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">يُنصح بحظر ألعاب الفيديو نهائيًا على طفل ADHD المدمن عليها.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'wrong','')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'correct','خطأ ✅ – لا يجدي الحظر القاسي؛ الحل إكساب الطفل ثقافة "التوازن".')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 5 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">يُقارَن تأثير الرياضة على طفل ADHD بتأثيرات دواء الريتالين.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – الرياضة تُحدث تغيرات إيجابية في الدماغ تشبه تأثيرات الريتالين.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 6 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">70% من أطفال ADHD يعانون من اضطرابات النوم السريرية.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – تُشير الأبحاث إلى هذه النسبة المرتفعة.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q7 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 7 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">الرياضات الجماعية هي الأفضل لطفل ADHD لأنها تنمي مهاراته الاجتماعية.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'wrong','')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'correct','خطأ ✅ – الأفضل الرياضات الفردية كالسباحة وفنون الدفاع التي تشحذ التركيز.')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q8 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 8 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">إعجاب الوالدين بتصرفات الطفل وتدليله هو شكل من أشكال الدفء والود.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – الإعجاب والتدليل جزء من التعبير عن الدفء والود.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q9 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 9 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">إهمال الوالدين لاحتياجاتهم الشخصية قد يؤدي إلى الاكتئاب وأمراض جسدية.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – التعرض المستمر للضغط دون رعاية ذاتية يؤدي للاكتئاب والقلب والسكر.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q10 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 10 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">يمكن للطفل المعاق عقليًا الذي لا يستطيع الكلام أن يتواصل بطرق أخرى.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – يتواصل عبر الابتسامة والضحك والبكاء والإيماءات.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q11 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 11 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">يجب على الوالدين التركيز على إعاقة الطفل لتقديم الرعاية المناسبة له.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'wrong','')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'correct','خطأ ✅ – يجب التركيز على قدرات الطفل ونقاط قوته وليس إعاقته.')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q12 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 12 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">التحدث مع طفل ADHD وسؤاله "لماذا؟" أفضل من عقابه.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – سؤال لماذا من الأسئلة الهامة التي يجب توجيهها للطفل.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q13 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 13 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">الأسرة التي لديها طفل ذو احتياجات خاصة هي نفسها أسرة ذات احتياجات خاصة.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – هذا مفهوم جوهري في الفصل: الأسرة كلها تحتاج دعمًا.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q14 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 14 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">استخدام المخططات الملصقة (Behavior Chart) وسيلة فعّالة لمكافأة طفل ADHD.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – هي من أساليب المكافآت الموصى بها لطفل ADHD.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q15 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 15 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">في نظام الدمج، يجب التأكد من عدم تعرض الطفل ذوي الاحتياجات الخاصة للتنمر.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – حماية الطفل من التنمر في نظام الدمج واجب أساسي للوالدين.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q16 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 16 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">اعتذار الوالدين أمام الطفل عند الخطأ يُضعف من هيبتهم أمامه.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'wrong','')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'correct','خطأ ✅ – الاعتذار يجعل الوالدين قدوة حسنة للطفل.')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q17 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 17 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">ينبغي تفضيل الصداقات الفردية على المجموعات الكبيرة لطفل ADHD.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – الصداقات الفردية أسهل وأنجح لطفل ADHD من المجموعات الكبيرة.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q18 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 18 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">توزيع مسؤوليات رعاية الطفل المعاق على أفراد الأسرة يخفف العبء عن طرف واحد.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – التوزيع يمنع تراكم الإرهاق على شخص واحد.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q19 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 19 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">طفل ADHD المحب للرسم قد يصبح فنانًا بالتشجيع والاهتمام.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – تشجيع الطفل على اكتشاف قدراته يبني احترامه لذاته.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q20 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 20 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">لعب الأدوار أسلوب مفيد لتعليم طفل ADHD المهارات الاجتماعية.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – لعب الأدوار يساعد على تعلم كيفية التصرف في مواقف مختلفة.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q21 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 21 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">فنون الدفاع عن النفس تعلّم "ركّز عينك، جسمك، عقلك" وهذا ينعكس على الحياة كلها.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – هذه التعاليم تنتقل بأثر التدريب إلى جميع أمور الحياة.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q22 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 22 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">إحساس الوالدين بالذنب بسبب إعاقة طفلهما لا ينتقل للطفل.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'wrong','')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'correct','خطأ ✅ – هذا الإحساس قد ينتقل للطفل بصورة أو بأخرى ويتأثر به.')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q23 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 23 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">الرعاية الذاتية للوالدين مستمرة وتعني التفكير في احتياجاتهم والاستثمار في أنفسهم.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – الرعاية الذاتية عملية مستمرة وليست ترفًا.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q24 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 24 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">يجب وضع تذكيرات للطفل المصاب بـ ADHD على الثلاجة بالواجبات والمهام.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – التذكيرات البصرية تساعد على تنظيم طفل ADHD.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- Q25 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 25 من 25 • صح أم خطأ؟</div>
+            <div class="q-text">الحفاظ على العلاقة الرومانسية بين الزوجين يُعدّ حصنًا للحفاظ على الأسرة.</div>
+            <div class="tf-btns">
+              <button class="tf-btn neutral-green" onclick="answerTF(this,'correct','صح ✅ – الرابط الزوجي القوي يحمي الأسرة بأكملها.')">✅ صح</button>
+              <button class="tf-btn neutral-red" onclick="answerTF(this,'wrong','')">❌ خطأ</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+        </div><!-- end tf -->
+
+        <!-- ===== MCQ ===== -->
+        <div class="quiz-section" id="tab-mcq">
+
+          <!-- MCQ 1 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 1 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما النسبة التي تشير إليها الأبحاث من أطفال ADHD الذين يعانون من اضطرابات النوم السريرية؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> 30%</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ب</span> 50%</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ج</span> 70%</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> 90%</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 2 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 2 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الرياضة الأنسب لطفل ADHD وفقًا للكتاب؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> كرة القدم الجماعية</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ب</span> كرة السلة</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ج</span> السباحة أو فنون الدفاع عن النفس</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> كرة الطائرة</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 3 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 3 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الأسلوب الصحيح للتعامل مع إدمان ألعاب الفيديو عند طفل ADHD؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> حظر الألعاب نهائيًا</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> إكساب الطفل ثقافة التوازن</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> السماح بالألعاب دون قيود</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> الحظر لأسبوع ثم السماح</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 4 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 4 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الذي يحتاجه طفل ADHD وليس العقاب؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> المزيد من الحرية</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> الانضباط</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> التجاهل الكامل</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> العزل عن الأقران</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 5 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 5 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">لماذا تُعتبر الأسرة التي لديها طفل ذو احتياجات خاصة بحاجة لدعم خاص؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> لأن الطفل يحتاج رعاية طبية فقط</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ب</span> لأن المدرسة لا تتعامل معه</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ج</span> لأن الرعاية تؤثر على الوظيفة والزواج والأطفال الآخرين</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> لأن التكاليف المادية مرتفعة فقط</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 6 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 6 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الخطوة الأولى لمعالجة مشكلة تكوين الصداقات عند طفل ADHD؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> إلحاقه بمجموعات كبيرة من الأقران</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> تعليم السلوكيات المناسبة بلطف وعبر لعب الأدوار</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> إجباره على الاختلاط بالأطفال</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> انتقاده عند الخطأ أمام الآخرين</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 7 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 7 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">أيّ من التالي يُعد جزءًا من "النظام الغذائي الصحي للألعاب"؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> اللعب الرقمي فقط</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ب</span> اللعب الإبداعي فقط</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ج</span> اللعب الاجتماعي والحركي والإبداعي والرقمي معًا</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> اللعب المنفرد فقط</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 8 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 8 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الذي ينتقل للطفل إذا عانى الوالدان من إحساس الذنب؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> مهارات أفضل</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> التأثر بهذا الإحساس</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> الثقة الزائدة</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> لا شيء</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 9 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 9 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما أهمية توزيع الأدوار بين الوالدين في رعاية الطفل المعاق؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> زيادة الضغوط على الطرفين</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ب</span> إبعاد أحد الطرفين عن الطفل</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ج</span> تقليل الضغوط عن كلا الطرفين</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> جعل أحدهم مسؤولًا وحده</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 10 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 10 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الذي يُقلّل من وقت الطفل أمام الشاشة بطريقة إيجابية؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> سحب الجهاز قسرًا</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> تعزيز اهتمامات أخرى كالرياضة واللعب الخارجي</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> الصراخ والتهديد</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> إغلاق الكهرباء</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 11 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 11 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما أهمية اعتذار الوالدين أمام الطفل؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> إظهار الضعف</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> يكونان قدوة حسنة للطفل</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> إضعاف الثقة بالنفس</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> ليس ضروريًا</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 12 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 12 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الذي يمنح طفل ADHD القوة والثقة بالنفس؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> الصرامة والعقاب المستمر</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> الشعور بأنه محبوب وآمن</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> المقارنة بأطفال آخرين</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> حرمانه من الألعاب</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 13 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 13 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الذي قد يعاني منه الوالدان دون رعاية ذاتية مناسبة؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> نشاط زائد</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ب</span> ثقة عالية</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ج</span> الاكتئاب وأمراض القلب والسكر</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> مهارات تواصل أفضل</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 14 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 14 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الهدف من إكساب الطفل المعاق عقليًا مهارات رعاية الذات؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> توفير المال</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> تخفيف الإرهاق الجسدي للوالدين</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> تحضيره للمدرسة فقط</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> إزالة الحاجة للرعاية</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 15 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 15 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الذي يتوقعه الآباء الجيدون من أطفالهم؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> الكمال في كل شيء</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> ما يتناسب مع قدراتهم وأعمارهم</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> التفوق على أقرانهم دائمًا</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> لا يتوقعون أي شيء</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 16 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 16 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ماذا يُقصد بـ "فلسفة الدمج" في التعليم؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> عزل الطفل المعاق تمامًا</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> إلحاق الطفل ذوي الاحتياجات الخاصة بالمدارس العادية</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> دمج المناهج الدراسية</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> دمج الأجيال المختلفة في صف واحد</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 17 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 17 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الذي يُعزّز تنمية احترام الذات لدى طفل ADHD؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> مقارنته بأخيه الأكبر</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ب</span> إخباره بعيوبه باستمرار</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ج</span> تشجيعه على اكتشاف قدراته واهتماماته</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> تجنب الحديث معه عن المستقبل</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 18 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 18 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">لماذا يُفضّل تخطيط ألعاب قصيرة لطفل ADHD؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> لأنه يمل بسرعة ويريد ألعابًا أصعب</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> لضمان استمرارية تركيزه حتى نهاية اللعبة</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> لأن الألعاب الطويلة مكلفة</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> لأنه يحب الفوز السريع</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 19 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 19 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الأثر الإيجابي للعلاقة الدافئة مع الوالدين على طفل ADHD؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> تجعله يعتمد كليًا على والديه</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> تكون مريحة وتعوّض صعوبات علاقات الأقران</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> تزيد من عدوانيته</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> تجعله أكثر انطواءً</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 20 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 20 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الخطوة المهمة قبل إلحاق الطفل ذوي الاحتياجات بنظام الدمج؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> تعلم الطفل لغة أجنبية</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ب</span> الانتظار حتى يكبر</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ج</span> الوعي بالخدمات التي توفرها الدولة وإيجاد المدرسة المناسبة</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> إلحاقه بأي مدرسة قريبة</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 21 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 21 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الشعور الذي قد ينتقل سلبًا من الوالدين إلى الطفل المعاق؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> الفرح والحماس</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> الإحساس بالذنب</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> الطموح والإرادة</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> الإحساس بالتميز</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 22 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 22 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما مفهوم التوازن في التعامل مع ألعاب الفيديو؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> اللعب ساعتين يوميًا بالضبط</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> اتباع نظام يضم أنواعًا متعددة من اللعب</span></button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> التوازن بين الطعام والألعاب</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> اللعب في الصباح والمذاكرة مساءً فقط</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 23 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 23 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما السبب الرئيسي لتدني احترام الذات عند طفل ADHD؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> كثرة المكافآت</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> صعوبات الصداقة والتحصيل والتوبيخ المتكرر</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> الإفراط في الرياضة</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> كثرة الواجبات المدرسية</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 24 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 24 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الذي يساعد على تخفيف الإرهاق الجسدي عند والدَي الطفل المعاق حركيًا؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> تجنب الخروج من المنزل</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> الحد من السمنة بالتغذية والرياضة لتسهيل التنقل</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> شراء كرسي متحرك فوري</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> إلحاقه بمدرسة داخلية</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+          <!-- MCQ 25 -->
+          <div class="q-card">
+            <div class="q-num">سؤال 25 من 25 • اختر الإجابة الصحيحة</div>
+            <div class="q-text">ما الفرق بين الدفء والحزم في تربية ذوي الاحتياجات الخاصة؟</div>
+            <div class="mcq-options">
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">أ</span> الدفء للأمهات والحزم للآباء</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,true)"><span class="opt-letter">ب</span> الدفء = الاهتمام بالمشاعر، الحزم = الحدود المنطقية والتوقعات المناسبة</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">ج</span> لا فرق بينهما</button>
+              <button class="mcq-opt" onclick="answerMCQ(this,false)"><span class="opt-letter">د</span> الدفء في البيت والحزم في المدرسة</button>
+            </div>
+            <div class="gift-reveal"></div>
+          </div>
+
+        </div><!-- end mcq -->
+
+        <!-- ===== ESSAY (FLIP CARDS) ===== -->
+        <div class="quiz-section" id="tab-essay">
+          <div class="highlight-box hb-purple" style="margin-bottom:18px">
+            💡 <strong>كيف تستخدم الكروت؟</strong> فكّر في الإجابة بنفسك أولًا، ثم اضغط على الكارت لترى نموذج الإجابة.
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="flip-front-text">📝 السؤال الأول<br>ناقش مشكلة الفوضى وعدم الانضباط عند طفل ADHD واذكر خمسة أساليب للتعامل معها.</div>
+                <div class="flip-hint">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">تحديد المطلوب بوضوح + تجنب العقاب على السلوك اللاإرادي + مناقشة الطفل باستخدام الكتابة/الرسومات + تنمية الكفاءة الذاتية + التواصل مع المدرسة + منع التنمر + خلق بيئة هادئة + وضع تذكيرات بصرية + الاعتذار كقدوة + التمييز بين الانضباط والعقاب.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#FF8B6B,#E5614A)">
+                <div class="flip-front-text">📝 السؤال الثاني<br>لماذا يواجه طفل ADHD صعوبة في تكوين الصداقات؟ وما دور الوالدين في حل هذه المشكلة؟</div>
+                <div class="flip-hint">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">بسبب: السلوك العدواني، الانفعالات، عدم التركيز أثناء اللعب، ضعف المهارات الاجتماعية (50%+ لا يحبهم أقرانهم). الحل: لعب الأدوار، الصداقات الفردية، ألعاب قصيرة، التحدث قبل المواقف الصعبة، الدعم الهادئ أثناء التفاعل.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#88D498,#3DA55C)">
+                <div class="flip-front-text">📝 السؤال الثالث<br>اشرح مفهوم "النظام الغذائي الصحي للألعاب" كحل لمشكلة إدمان الفيديو.</div>
+                <div class="flip-hint">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">بدلًا من الحظر القاسي، يكتسب الطفل ثقافة التوازن من خلال نظام يشمل: اللعب الاجتماعي + الحركي + الإبداعي + الرقمي. مع تحديد وقت محدد، تعزيز الاهتمامات الأخرى، وكون الوالدين قدوة بتقليل وقتهم أمام الشاشة.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#FFD93D,#F5A623)">
+                <div class="flip-front-text" style="color:#5C3A00">📝 السؤال الرابع<br>ما أثر الرياضة على دماغ طفل ADHD؟ وما الرياضة الأنسب له ولماذا؟</div>
+                <div class="flip-hint" style="color:rgba(92,58,0,0.7)">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">تُحدث الرياضة تغيرات إيجابية في الدماغ تُقارن بتأثيرات الريتالين. الأنسب: الرياضات الفردية كالسباحة والتنس وفنون الدفاع. السبب: تشحذ التركيز الذهني وتعاليمها ("ركّز عينك، جسمك، عقلك") تنتقل لجميع مجالات الحياة.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#FFB3C6,#E57399)">
+                <div class="flip-front-text">📝 السؤال الخامس<br>ناقش الإرهاق النفسي الذي يعاني منه والدا الطفل المعاق عقليًا وكيف يتغلبان عليه.</div>
+                <div class="flip-hint">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">يعانيان من إحساس بالذنب ينتقل للطفل. الحل: تجنب إحساس الذنب والتفكير الإيجابي، الراحة الدورية، العقلية المتفتحة للبحث عن قدرات الطفل، طلب المشورة المتخصصة، وتوجيه جزء من الطاقة لرعاية الذات (رياضة، صداقات، متخصص نفسي).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#C5A8FF,#9B6BFF)">
+                <div class="flip-front-text">📝 السؤال السادس<br>اشرح أهمية تقسيم الأدوار بين الزوجين في رعاية الطفل ذوي الاحتياجات الخاصة.</div>
+                <div class="flip-hint">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">التقاسم يقلل الضغط عن كلا الطرفين. يشمل: الأعمال المنزلية، المتطلبات المادية، خطة العلاج، مواعيد الجلسات. يتحقق بالمناقشة البنّاءة دون لوم، مع الحفاظ على العلاقة الرومانسية كحصن للأسرة.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#B8E0FF,#5AACFF)">
+                <div class="flip-front-text" style="color:#1A3C5C">📝 السؤال السابع<br>ما المقصود بالدفء والود في تربية ذوي الاحتياجات؟ وكيف يختلف عن الحزم؟</div>
+                <div class="flip-hint" style="color:rgba(26,60,92,0.7)">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">الدفء: الاهتمام بالاحتياجات العاطفية والجسدية، الحساسية للمشاعر، الإعجاب والتدليل. الحزم: وضع حدود منطقية، توقع سلوك يناسب القدرات والعمر، الالتزام بالقواعد. الجمع بينهما هو مفتاح التربية الناجحة.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#88D498,#3DA55C)">
+                <div class="flip-front-text">📝 السؤال الثامن<br>كيف تُنمّي احترام الذات عند طفل ADHD الذي يعاني من تدني في تقدير ذاته؟</div>
+                <div class="flip-hint">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">المدح الصادق الحقيقي عند النجاح + تشجيع اكتشاف القدرات والاهتمامات + مساعدته على تحقيق الاستقلالية بالمهارات المناسبة لعمره + بناء علاقات قوية مع الأسرة والأقران.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#FF8B6B,#E5614A)">
+                <div class="flip-front-text">📝 السؤال التاسع<br>ناقش مشكلة اضطراب النوم عند طفل ADHD وكيف يتعامل معها الوالدان.</div>
+                <div class="flip-hint">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">70% يعانون منها: صعوبة النوم، استيقاظ متكرر، مبكر جدًا، مقاومة الذهاب للفراش. الحلول: روتين ثابت لوقت النوم، بيئة هادئة مريحة، رياضة منتظمة، نظام غذائي صحي، ضبط الجرعة الدوائية مع الطبيب.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="background:linear-gradient(135deg,#FFD93D,#F5A623)">
+                <div class="flip-front-text" style="color:#5C3A00">📝 السؤال العاشر<br>ما الإرهاق الجسدي الذي يواجهه والدا الطفل المعاق عقليًا؟ وما الحلول المقترحة؟</div>
+                <div class="flip-hint" style="color:rgba(92,58,0,0.7)">👆 اضغط لرؤية الإجابة</div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-title">🌟 نموذج الإجابة</div>
+                <div class="flip-back-text">الإطعام، التنظيف، التلبيس، المراقبة، الزيارات الطبية المتكررة، خطر الأذى غير المقصود. الحلول: إكساب الطفل مهارات رعاية الذات، توعيته بالأمان، توزيع المسؤوليات على الأسرة، التغذية والرياضة للحد من السمنة.</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end essay -->
+
+      </div><!-- room-content -->
+      </div>
+    </div><!-- room-quiz -->
+
+  </div><!-- main-container -->
+
+  <div class="footer">🏠 المنزل التعليمي • التربية الأسرية • الفصل الخامس<br>د. دعاء عطاالله 💕</div>
+</div><!-- sky-bg -->
+
+<!-- Confetti element -->
+<div class="confetti-holder" id="confetti">🎊✨🌟💫⭐</div>
+
+<script>
+  var correctCount = 0, wrongCount = 0;
+
+  function toggleBell(el) {
+    var content = el.querySelector('.bell-content');
+    content.classList.toggle('shown');
+  }
+
+  function toggleRoom(id) {
+    var panel = document.getElementById(id);
+    panel.classList.toggle('collapsed');
+  }
+
+  function showAll() {
+    document.querySelectorAll('.room-panel').forEach(p => {
+      p.classList.add('visible');
+      p.classList.remove('collapsed');
+    });
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.nav-btn').classList.add('active');
+  }
+
+  function showRoom(id) {
+    document.querySelectorAll('.room-panel').forEach(p => p.classList.remove('visible'));
+    var target = document.getElementById(id);
+    if(target) {
+      target.classList.add('visible');
+      target.classList.remove('collapsed');
+      setTimeout(function(){ target.scrollIntoView({behavior:'smooth', block:'start'}); }, 100);
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.quiz-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.querySelectorAll('.quiz-tab-btn').forEach(b => b.classList.remove('active-tab'));
+    event.target.classList.add('active-tab');
+  }
+
+  function answerTF(btn, result, explanation) {
+    var card = btn.closest('.q-card');
+    if(card.dataset.answered) return;
+    card.dataset.answered = '1';
+
+    var btns = card.querySelectorAll('.tf-btn');
+    btns.forEach(function(b){ b.disabled = true; b.style.opacity='0.6'; });
+    btn.style.opacity = '1';
+
+    if(result === 'correct') {
+      btn.classList.add('correct');
+      correctCount++;
+      showConfetti();
+    } else {
+      btn.classList.add('wrong');
+      wrongCount++;
+      // highlight correct button
+      btns.forEach(function(b) {
+        if(b !== btn) { b.classList.add('correct'); b.style.opacity='1'; }
+      });
+    }
+
+    if(explanation) {
+      var reveal = card.querySelector('.gift-reveal');
+      reveal.innerHTML = '<span class="stars-burst">🎁</span>' + explanation;
+      reveal.classList.add('open');
+    }
+
+    updateScore();
+  }
+
+  function answerMCQ(btn, isCorrect) {
+    var card = btn.closest('.q-card');
+    if(card.dataset.answered) return;
+    card.dataset.answered = '1';
+
+    var opts = card.querySelectorAll('.mcq-opt');
+    opts.forEach(function(o){ o.style.pointerEvents='none'; });
+
+    if(isCorrect) {
+      btn.classList.add('correct-opt');
+      correctCount++;
+      showConfetti();
+      var reveal = card.querySelector('.gift-reveal');
+      reveal.innerHTML = '<span class="stars-burst">🎉</span>أحسنت! إجابة صحيحة 🌟';
+      reveal.classList.add('open');
+    } else {
+      btn.classList.add('wrong-opt');
+      wrongCount++;
+      opts.forEach(function(o){
+        if(o.onclick.toString().includes('true')) {
+          o.classList.add('correct-opt');
+        }
+      });
+      var reveal = card.querySelector('.gift-reveal');
+      reveal.innerHTML = '<span class="stars-burst">💡</span>حاول مرة أخرى في المراجعة القادمة!';
+      reveal.classList.add('open');
+    }
+    updateScore();
+  }
+
+  function showConfetti() {
+    var c = document.getElementById('confetti');
+    c.classList.remove('show');
+    void c.offsetWidth;
+    c.classList.add('show');
+    setTimeout(function(){ c.classList.remove('show'); }, 900);
+  }
+
+  function updateScore() {
+    document.getElementById('correct-count').textContent = correctCount;
+    document.getElementById('wrong-count').textContent = wrongCount;
+  }
+
+  function resetScore() {
+    correctCount = 0; wrongCount = 0;
+    updateScore();
+    document.querySelectorAll('.q-card').forEach(function(c){
+      delete c.dataset.answered;
+      c.querySelectorAll('button').forEach(function(b){
+        b.disabled = false;
+        b.style.opacity = '';
+        b.style.pointerEvents = '';
+        b.classList.remove('correct','wrong','correct-opt','wrong-opt');
+      });
+      var reveal = c.querySelector('.gift-reveal');
+      if(reveal) { reveal.classList.remove('open'); reveal.innerHTML = ''; }
+    });
+    // reset flip cards
+    document.querySelectorAll('.flip-card').forEach(function(fc){
+      fc.classList.remove('flipped');
+    });
+  }
+
+  // Stagger mind tag animations
+  document.querySelectorAll('.mind-tag').forEach(function(t, i){
+    t.style.animationDelay = (i * 0.08) + 's';
+  });
+</script>
+</body>
+</html>
